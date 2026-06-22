@@ -1,14 +1,16 @@
 "use client"
 
+import { Suspense } from "react";
 import Image from "next/image";
 import imgmoney from "@/assets/images/imgmoney.png";
 import Footer from "@/components/Footer";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function Page() {
+// 1. แยกเนื้อหาเดิมออกมาเป็น Component ย่อยเพื่อให้ใช้ useSearchParams ได้ปลอดภัย
+function MoneyShareContent() {
   const router = useRouter();
 
-  //นำค่าที่ส่งมาจากหน้าแรกมาเก็บไว้ในตัวแปร
+  // นำค่าที่ส่งมาจากหน้าแรกมาเก็บไว้ในตัวแปร
   const searchParams = useSearchParams();
   const money = searchParams.get("money");
   const people = searchParams.get("people");
@@ -46,7 +48,7 @@ export default function Page() {
           onClick={() => router.back()}
           className="mt-6 bg-blue-500 hover:bg-blue-700
                    text-white font-bold py-2 px-4 rounded mx-auto block"
-          >
+        >
           ย้อนกลับ
         </button> 
       </div>
@@ -54,5 +56,14 @@ export default function Page() {
       {/* Footer */}
       <Footer />
     </div>
+  );
+}
+
+// 2. ตัว Page หลักทำหน้าที่ส่งออก (export default) โดยใช้ Suspense ครอบตัวคอนเทนต์ไว้
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="text-center mt-20 text-gray-500">กำลังโหลดผลลัพธ์...</div>}>
+      <MoneyShareContent />
+    </Suspense>
   );
 }
