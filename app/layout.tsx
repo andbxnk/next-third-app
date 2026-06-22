@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "American Share by NinniN",
   description: "เว็บคำนวณเงินที่ต้องแชร์กัน",
   keywords: ["แชร์เงิน", "คำนวณเงิน", "แชร์กัน", "คำนวณแชร์"],
-  authors: [{ name: "NinniN", url: "https://github.com/chanintornchalermsuk" }],
+  authors: [{ name: "andbxnk", url: "https://github.com/andbxnk/" }],
 };
 
 export default function RootLayout({
